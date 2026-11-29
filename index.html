@@ -907,6 +907,12 @@ main:has(#tab-home.active) + .site-footer { margin-top: 0; }
 }
 .discovery-banner .discovery-title + p { max-width: 52em; }
 .discovery-banner .dl { display: block; text-wrap: balance; }
+.gs-card .dl { display: block; }
+@media (max-width: 620px) {
+  /* phones: one audience per line */
+  .gs-card .aud { display: block; }
+  .gs-card .aud-dot { display: none; }
+}
 /* opening line: one line on wide screens, one sentence per line on phones */
 .lead-line .dl { display: inline; }
 @media (max-width: 620px) { .lead-line .dl { display: block; } }
@@ -1258,11 +1264,11 @@ if (!location.hash) document.documentElement.classList.add('splash-on');
       </a>
       <a class="gs-card" href="#programs" data-tab="programs">
         <h4>The PRAA Client Experience</h4>
-        <p>Each program is unique &mdash; just like each client. It&rsquo;s all about YOU.</p>
+        <p><span class="dl">Each program is unique&nbsp;&mdash; just like each&nbsp;client.</span> <span class="dl">It&rsquo;s all about YOU.</span></p>
       </a>
       <a class="gs-card" href="#workshops" data-tab="workshops">
         <h4>PRAA Group Programs &amp; Workshops</h4>
-        <p>Whether you&rsquo;re rounding up a group of friends or looking to bring something a little different to your community, PRAA has something for you.</p>
+        <p><span class="dl"><span class="aud">Groups&nbsp;of&nbsp;Friends</span><span class="aud-dot"> &middot; </span><span class="aud">Communities</span><span class="aud-dot"> &middot; </span><span class="aud">Facilities</span></span> <span class="dl">PRAA has something for everyone.</span></p>
       </a>
     </div>
   </div>
