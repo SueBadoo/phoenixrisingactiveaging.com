@@ -412,18 +412,21 @@ p { text-wrap: pretty; }
 /* home page: the text column grows with the window (up to a comfortable limit) */
 @media (min-width: 900px) {
   #tab-home .content,
-  #tab-method .content { max-width: min(1100px, 86vw); }
+  #tab-method .content,
+  #tab-programs .content,
+  #tab-workshops .content { max-width: min(1100px, 86vw); }
 }
 
 /* the question banner: brighter, larger gold lettering */
 .section-head--center { padding-top: 15px; padding-bottom: 15px; }
 .section-head.section-head--center h2 {
-  background: linear-gradient(180deg, #FFF6D6 0%, #FBE29A 40%, #F2C95A 75%, #E2B84A 100%);
+  /* the gold of the company name and active tab, lit gently from above */
+  background: linear-gradient(180deg, #F6DC8C 0%, #EDC960 55%, #E2B84A 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  color: #F6D876;
-  font-size: clamp(1.2rem, 2.6vw, 1.5rem);
+  color: #F0CF6C;
+  font-size: clamp(1.35rem, 3vw, 1.8rem);
   letter-spacing: 0.08em;
 }
 
@@ -445,6 +448,38 @@ p { text-wrap: pretty; }
 
 /* never split key terms with a hyphen */
 .nohy { -webkit-hyphens: manual; hyphens: manual; }
+
+/* dark burgundy heading bands inside a page (like the equation banner) */
+.sub-band {
+  background: linear-gradient(rgba(255,255,255,.06), rgba(255,255,255,.06)), var(--dark-burg);
+  border-top: 1px solid var(--gold-28);
+  border-bottom: 1px solid var(--gold-28);
+  padding: 15px var(--pad-r) 15px var(--pad-l);
+  text-align: center;
+}
+.section-head + .sub-band { margin-top: 26px; }
+.sub-band h3 {
+  font-family: var(--display);
+  font-size: clamp(1.3rem, 2.8vw, 1.65rem);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--cream);
+  text-wrap: balance;
+}
+.content.content--tight + .sub-band { margin-top: 0; }
+.sub-band + .content { padding-top: 30px; }
+
+/* bullet lists at reading size */
+.content .blist li { font-size: clamp(1.08rem, 0.98rem + 0.4vw, 1.2rem); padding-left: 30px; }
+.blist--after-text { margin-top: 26px; }
+
+/* homepage: the AIM Method box spans the full top row */
+.gs-card--wide { grid-column: 1 / -1; }
+
+/* pricing tables a touch larger for easier reading */
+.content .price-table { font-size: 1.1rem; }
+.content .price-table td:nth-child(3) { font-size: 1rem; }
+.content .table-note { font-size: 1.05rem; }
 
 /* ── WHY BLOCK ────────────────────────────────────────────────────────── */
 .why-block p {
@@ -479,8 +514,13 @@ p { text-wrap: pretty; }
   top: 1.12em;
   width: 7px;
   height: 7px;
-  background: var(--gold);
-  transform: rotate(45deg);
+  background: linear-gradient(135deg, #F7E3A1, #E2B84A 50%, #B08127);
+  /* four-pointed star, like the ✦ in the tagline */
+  width: 15px;
+  height: 15px;
+  left: 2px;
+  top: 0.92em;
+  clip-path: polygon(50% 0, 64% 36%, 100% 50%, 64% 64%, 50% 100%, 36% 64%, 0 50%, 36% 36%);
 }
 
 .blist li strong { color: var(--burg); }
@@ -1076,8 +1116,10 @@ main:has(#tab-home.active) + .site-footer { margin-top: 0; }
   .header-tagline { font-size: 1.02rem; letter-spacing: 0.04em; }
 
   .nav-btn { letter-spacing: 0.05em; }
-  /* six tabs: two even rows of three */
-  .nav-inner { display: grid; grid-template-columns: repeat(3, auto); justify-content: center; }
+  /* seven tabs: keep each label on one line and let them flow into tidy rows */
+  .nav-inner { display: flex; flex-wrap: wrap; justify-content: center; padding: 4px 6px; }
+  .nav-btn { white-space: nowrap; font-size: 0.9rem; letter-spacing: 0.03em; padding: 9px 9px 8px; }
+  .nav-btn::after { left: 9px; right: 9px; }
 
   .content { padding-top: 32px; padding-bottom: 36px; }
 
@@ -1180,9 +1222,10 @@ if (!location.hash) document.documentElement.classList.add('splash-on');
   <div class="nav-inner">
     <button class="nav-btn active" data-tab="home" aria-current="page">Home</button>
     <button class="nav-btn" data-tab="method">The AIM Method</button>
-    <button class="nav-btn" data-tab="about">About</button>
-    <button class="nav-btn" data-tab="programs">Programs</button>
+    <button class="nav-btn" data-tab="programs">PRAA Client Experience</button>
+    <button class="nav-btn" data-tab="workshops">PRAA Workshops</button>
     <button class="nav-btn" data-tab="pricing">Pricing</button>
+    <button class="nav-btn" data-tab="about">About</button>
     <button class="nav-btn" data-tab="contact">Contact</button>
   </div>
 </nav>
@@ -1209,21 +1252,17 @@ if (!location.hash) document.documentElement.classList.add('splash-on');
     <div class="gap-32"></div>
     <h3 class="sub-head" style="margin-bottom:0;">Getting Started</h3>
     <div class="gs-grid">
-      <a class="gs-card" href="#method" data-tab="method">
+      <a class="gs-card gs-card--wide" href="#method" data-tab="method">
         <h4>The PRAA Art In Motion Method</h4>
         <p>Movement Science + Taijutsu + Everyday Application = The PRAA Art In Motion Method</p>
       </a>
-      <a class="gs-card" href="#pricing" data-tab="pricing">
-        <h4>Initial Consultation</h4>
-        <p>60–90 minutes all about you: movement assessment, written recap, and your personalized program.</p>
-      </a>
       <a class="gs-card" href="#programs" data-tab="programs">
-        <h4>Individual &amp; Duet Sessions</h4>
-        <p>Flexible packages for one-on-one or partner training designed to fit your schedule and budget.</p>
+        <h4>The PRAA Client Experience</h4>
+        <p>Each program is unique &mdash; just like each client. It&rsquo;s all about YOU.</p>
       </a>
-      <a class="gs-card" href="#programs" data-tab="programs">
-        <h4>Workshops &amp; Group Programs</h4>
-        <p>6-week on-site programs for senior centers, retirement communities, and care facilities.</p>
+      <a class="gs-card" href="#workshops" data-tab="workshops">
+        <h4>PRAA Group Programs &amp; Workshops</h4>
+        <p>Whether you&rsquo;re rounding up a group of friends or looking to bring something a little different to your community, PRAA has something for you.</p>
       </a>
     </div>
   </div>
@@ -1322,34 +1361,53 @@ if (!location.hash) document.documentElement.classList.add('splash-on');
      PROGRAMS TAB
 ══════════════════════════════════════════════════════════════════════════ -->
 <div id="tab-programs" class="tab-page">
-  <div class="section-head"><h2>Individual &amp; Duet Training</h2></div>
+  <div class="section-divider"></div>
+  <div class="section-head section-head--center section-head--flush"><h2>THE PRAA CLIENT EXPERIENCE</h2></div>
+  <div class="content content--tight">
+    <div class="why-block">
+      <p>The first 90-minute session is more of a conversation than a consultation. It&rsquo;s where I get to know you &mdash; inside and out.</p>
+      <p>First, we talk&hellip; your goals, history, previous exercise experience, daily routines, likes and even dislikes. (A program only works if it&rsquo;s followed, right?)</p>
+      <p>That takes care of the &ldquo;inside.&rdquo; For the &ldquo;outside,&rdquo; we&rsquo;ll run through some gentle movement and mobility assessments, appropriate to your abilities and any physical issues you may have. This gives me the opportunity to analyze your posture and movement and identify any imbalances or limitations.</p>
+      <p>From all of that information, I design a custom program specific to you.</p>
+    </div>
+  </div>
+
+  <div class="sub-band"><h3>Individual Sessions</h3></div>
   <div class="content">
-    <p class="lede">One-on-one and partner training designed specifically for your body, your history, and your goals — at your location or mine.</p>
     <ul class="blist">
-      <li><strong>Initial consultation</strong> — a deep-dive into your goals, history, and daily routine, including simple assessments, followed by a full recap and personalized action program tailored to you.</li>
       <li><strong>1-hour individual sessions</strong> — every workout designed specifically for your body, your history, and your goals.</li>
       <li><strong>Seated &amp; standing options</strong> — no prior fitness experience needed.</li>
       <li><strong>Your location or mine</strong> — sessions at a place that works for you.</li>
-      <li><strong>Duet sessions</strong> — special rates when you train with a partner, spouse, or friend.</li>
-      <li><strong>Progress tracking and session materials</strong> included with every package.</li>
       <li><strong>Medical Referral Integration</strong> — NASM framework provides common language with physicians and physical therapists.</li>
     </ul>
   </div>
 
-  <div class="grad-divider"></div>
-  <div class="section-head"><h2>Workshops &amp; Group Programs</h2></div>
+  <div class="sub-band"><h3>Duet Sessions</h3></div>
   <div class="content">
-    <p class="lede">Structured 6-week programs designed for retirement communities, senior centers, assisted living facilities, and organizations — delivered on-site.</p>
-    <ul class="blist">
-      <li><strong>6-week sessions</strong> — two 60-minute classes per week.</li>
+    <div class="why-block">
+      <p>Need a partner to train with you to keep you company (or keep you honest)? Got you covered! You&rsquo;ll each have your own private consultation, but the programming will be customized to accommodate both of you in shared training sessions with special rates.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════════
+     PRAA GROUP PROGRAMS & WORKSHOPS TAB
+══════════════════════════════════════════════════════════════════════════ -->
+<div id="tab-workshops" class="tab-page">
+  <div class="section-divider"></div>
+  <div class="section-head section-head--center section-head--flush"><h2>PRAA GROUP PROGRAMS &amp; WORKSHOPS</h2></div>
+  <div class="content content--tight">
+    <div class="why-block">
+      <p>PRAA offers six-week workshops for private groups, senior centers and retirement communities, with a different movement principle to explore each week. You&rsquo;ll learn it, try it out and discover how to put it to use in your everyday life.</p>
+      <p>Ongoing group programs are also an option for communities interested in making active aging a regular part of their activities calendar.</p>
+    </div>
+    <ul class="blist blist--after-text">
+      <li><strong>6-week sessions</strong> — one 60-minute class per week.</li>
       <li><strong>Small groups of 4–10</strong> — personal attention guaranteed.</li>
       <li><strong>Seated &amp; standing options</strong> — no prior fitness experience needed.</li>
-      <li><strong>On-site at your facility</strong> — no travel required for participants.</li>
-      <li><strong>Free introductory demo class</strong> — no commitment required; see the program in action first.</li>
-      <li><strong>Per-participant pricing</strong> that scales with your enrollment.</li>
+      <li><strong>Your choice of location</strong> — on-site at your facility or a safe training space can be provided.</li>
       <li><strong>Flat-rate facility partnership</strong> — guaranteed weekly sessions at a predictable monthly rate.</li>
       <li><strong>Medical Referral Integration</strong> — NASM framework provides common language with physicians and physical therapists.</li>
-      <li><strong>Progress tracking</strong> and session materials included.</li>
     </ul>
   </div>
 </div>
@@ -1358,7 +1416,9 @@ if (!location.hash) document.documentElement.classList.add('splash-on');
      PRICING TAB
 ══════════════════════════════════════════════════════════════════════════ -->
 <div id="tab-pricing" class="tab-page">
-  <div class="section-head"><h2>One-on-One Personal Training</h2></div>
+  <div class="section-divider"></div>
+  <div class="section-head section-head--center section-head--flush"><h2>PRICING</h2></div>
+  <div class="sub-band"><h3>One-on-One Personal Training</h3></div>
   <div class="content">
     <table class="price-table">
       <thead>
@@ -1366,7 +1426,7 @@ if (!location.hash) document.documentElement.classList.add('splash-on');
       </thead>
       <tbody>
         <tr>
-          <td>Initial Consultation (60–90 min)</td>
+          <td>Initial Consultation (90 min)</td>
           <td>$75</td>
           <td>Applicable toward first session when booked</td>
         </tr>
@@ -1395,8 +1455,7 @@ if (!location.hash) document.documentElement.classList.add('splash-on');
     <p class="table-note">Every program begins with a full movement assessment, written recap, and personalized action plan.</p>
   </div>
 
-  <div class="grad-divider"></div>
-  <div class="section-head"><h2>Duet Sessions</h2></div>
+  <div class="sub-band"><h3>Duet Sessions</h3></div>
   <div class="content">
     <table class="price-table">
       <thead>
@@ -1413,26 +1472,7 @@ if (!location.hash) document.documentElement.classList.add('splash-on');
     <p class="table-note">Ideal for partners, friends, or spouses training together. Same personalized approach, shared investment.</p>
   </div>
 
-  <div class="grad-divider"></div>
-  <div class="section-head"><h2>Small Group Sessions</h2></div>
-  <div class="content">
-    <table class="price-table">
-      <thead>
-        <tr><th>Package</th><th>Rate</th><th>Notes</th></tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Small Group Session (60 min)</td>
-          <td>$75 / person</td>
-          <td>Up to 5 participants; minimum 3</td>
-        </tr>
-      </tbody>
-    </table>
-    <p class="table-note">Intimate group training with individualized attention.</p>
-  </div>
-
-  <div class="grad-divider"></div>
-  <div class="section-head"><h2>Personal Safety Workshops</h2></div>
+  <div class="sub-band"><h3>PRAA Group Programs &amp; Workshops</h3></div>
   <div class="content">
     <table class="price-table">
       <thead>
@@ -1442,11 +1482,11 @@ if (!location.hash) document.documentElement.classList.add('splash-on');
         <tr>
           <td>6-Week Workshop Series</td>
           <td>$250 / person</td>
-          <td>7–10 participant cap; one 60-min class/week</td>
+          <td>4–10 participants; one 60-min class/week</td>
         </tr>
       </tbody>
     </table>
-    <p class="table-note">On-site at your facility. Includes session materials and take-home homework.</p>
+    <p class="table-note">On-site at your facility, or a safe training space can be provided. Includes session materials and take-home homework.</p>
     <p class="pricing-note">All pricing is straightforward, transparent, and designed to fit your life.</p>
   </div>
 </div>
@@ -1512,7 +1552,7 @@ if (!location.hash) document.documentElement.classList.add('splash-on');
 
 <script>
 (function () {
-  var TABS = ['home', 'about', 'programs', 'pricing', 'contact', 'method'];
+  var TABS = ['home', 'about', 'programs', 'pricing', 'contact', 'method', 'workshops'];
 
   function showTab(id, opts) {
     if (TABS.indexOf(id) === -1) id = 'home';
